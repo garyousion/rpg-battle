@@ -6,8 +6,8 @@ function chooseAI(c,s){const alive=s.party.filter(p=>p.hp>0), dead=s.party.filte
   if(alive.filter(p=>p.hp/p.maxHp<threshold).length>=2&&can('areaheal'))return act('areaheal');
   if(low&&low.hp/low.maxHp<threshold&&can('heal'))return act('heal',low.id);
   if(s.boss.charged&&!offense&&can('barrier'))return act('barrier');
-  const cursed=alive.find(p=>p.curse>0);if(cursed&&!offense&&can('purify'))return act('purify',cursed.id);
-  if(!save&&(!safe||c.mp>=30)&&can('holy'))return act('holy');
+  const cursed=alive.find(p=>p.curse>0||p.frozen>0);if(cursed&&!offense&&can('purify'))return act('purify',cursed.id);
+  if(!save&&(!safe||c.mp>=30)&&can('holy')&&(s.known['光']??1)>.25)return act('holy');
   return act(save?'attack':safe?'guard':'attack');
  }
  if(c.id==='ceres'){
